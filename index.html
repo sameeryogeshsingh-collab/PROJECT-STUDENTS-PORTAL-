@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shri Ramswaroop Memorial College of Engineering & Management (SRMCEM), Lucknow</title>
+  <meta name="description" content="Official-style website mockup for SRMCEM Lucknow: programs, admissions, placements, campus life, and contact information." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1021;          /* deep navy */
+      --card:#111633;        /* card background */
+      --muted:#8f9ac3;       /* muted text */
+      --text:#e8edff;        /* bright text */
+      --accent:#5f8bff;      /* primary */
+      --accent-2:#00e0a4;    /* secondary */
+      --ring: rgba(95,139,255,.35);
+      --radius:20px;
+      --radius-sm:14px;
+      --shadow:0 10px 30px rgba(0,0,0,.3), inset 0 0 0 1px rgba(255,255,255,.05);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 800px at 10% -10%, rgba(95,139,255,.15), transparent 60%),
+                                      radial-gradient(1000px 700px at 100% -10%, rgba(0,224,164,.12), transparent 60%),
+                                      var(--bg);
+               color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{width:min(1200px, 92vw);margin-inline:auto}
+    .btn{display:inline-block;padding:.85rem 1.1rem;border-radius:999px;background:linear-gradient(135deg,var(--accent),#7aa4ff);color:white;font-weight:700;box-shadow:0 8px 20px rgba(95,139,255,.35);border:none}
+    .btn.secondary{background:linear-gradient(135deg,var(--accent-2),#22f1c0);box-shadow:0 8px 20px rgba(0,224,164,.28)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.15);box-shadow:none}
+    .badge{font-size:.78rem;padding:.35rem .6rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted)}
+    header.navbar{position:sticky;top:0;z-index:50;background:rgba(11,16,33,.6);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0}
+    .brand{display:flex;gap:.8rem;align-items:center}
+    .brand .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#9cc0ff);display:grid;place-items:center;font-weight:900;color:#0b1021}
+    .brand h1{font-size:1.05rem;margin:0;line-height:1.1}
+    nav a{margin:0 .6rem;color:var(--text);opacity:.9}
+
+    .hero{position:relative;overflow:hidden}
+    .hero .inner{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:3.2rem 0}
+    .hero h2{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.05;margin:.2rem 0 1rem}
+    .hero p{color:var(--muted);font-size:1.05rem}
+    .hero .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem}
+    .hero img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width: 900px){
+      .hero .inner{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:1fr}
+      .grid.cols-2{grid-template-columns:1fr}
+    }
+
+    section{padding:2.4rem 0}
+    section h3{font-size:1.6rem;margin:.2rem 0 1rem}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem}
+
+    .list{display:flex;flex-direction:column;gap:.6rem}
+    .list li{background:rgba(255,255,255,.03);padding:.7rem .8rem;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.06)}
+
+    .stat{display:flex;align-items:center;gap:.9rem}
+    .stat .num{font-size:1.6rem;font-weight:900}
+    .stat small{color:var(--muted)}
+
+    .tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+    .tabs button{padding:.6rem .9rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--text)}
+    .tabs button.active{background:linear-gradient(135deg,var(--accent),#7aa4ff);border-color:transparent}
+
+    .accordion .item{border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);overflow:hidden;margin-bottom:.7rem}
+    .accordion summary{cursor:pointer;list-style:none;padding:1rem 1.1rem;background:rgba(255,255,255,.03);font-weight:700}
+    .accordion summary::-webkit-details-marker{display:none}
+    .accordion .content{padding:1rem 1.1rem;color:var(--muted)}
+
+    .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+    .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    @media (max-width: 900px){.contact-grid{grid-template-columns:1fr}}
+
+    footer{padding:2.2rem 0;border-top:1px solid rgba(255,255,255,.08);color:var(--muted)}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px}
+    @media (max-width: 900px){.footer-grid{grid-template-columns:1fr 1fr}}
+
+    .toast{position:fixed;right:16px;bottom:16px;background:#0f1635;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:.8rem 1rem;box-shadow:var(--shadow);display:none}
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container wrap">
+      <div class="brand">
+        <div class="logo">SR</div>
+        <h1>SRMCEM, Lucknow</h1>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#placements">Placements</a>
+        <a href="#campus">Campus</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container inner">
+        <div>
+          <span class="badge">Affiliated to AKTU • Approved by AICTE • Established 1999</span>
+          <h2>Shri Ramswaroop Memorial College of Engineering & Management</h2>
+          <p>SRMCEM is a premier institute located at Tiwariganj, Faizabad Road, Lucknow (UP) – 226028, offering undergraduate and postgraduate programmes across Engineering, Management and Computer Applications.</p>
+          <div class="cta" style="margin-top:1.1rem">
+            <a class="btn" href="https://www.srmcem.ac.in/uptac-2025" target="_blank" rel="noopener">Apply via UPTAC 2025</a>
+            <a class="btn secondary" href="https://www.srmcem.ac.in/admissions/how-to-apply" target="_blank" rel="noopener">How to Apply</a>
+            <a class="btn ghost" href="https://srmcem.ac.in/" target="_blank" rel="noopener">Official Website</a>
+          </div>
+        </div>
+        <div class="card">
+          <img alt="SRMCEM campus" src="download (1).jpg" />
+          <p style="margin:.6rem 0 0;color:var(--muted);font-size:.9rem">Note: Image is illustrative.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container grid cols-3">
+        <div class="card">
+          <h3>About SRMCEM</h3>
+          <p>Shri Ramswaroop Memorial College of Engineering & Management (SRMCEM) is affiliated to Dr. A.P.J. Abdul Kalam Technical University (AKTU), approved by AICTE, and offers a wide range of programs including B.Tech, MBA, MCA, BBA, BCA, B.Com (H), B.Pharm, D.Pharm and M.Tech.</p>
+        </div>
+        <div class="card">
+          <div class="stat"><div class="num">1999</div><small>Established</small></div>
+          <div class="stat"><div class="num">27+</div><small>Courses across disciplines</small></div>
+          <div class="stat"><div class="num">Placements</div><small>Training & Career Support</small></div>
+        </div>
+        <div class="card">
+          <h3>Highlights</h3>
+          <ul class="list">
+            <li>Affiliation: AKTU, Lucknow</li>
+            <li>Approvals: AICTE (select programs NBA-accredited)</li>
+            <li>Location: Tiwariganj, Faizabad Road, Lucknow – 226028</li>
+            <li>Helpline & Enquiry available for UPTAC 2025</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section id="programs">
+      <div class="container">
+        <h3>Programs Offered</h3>
+        <div class="tabs" role="tablist" aria-label="Program categories">
+          <button class="active" data-tab="ug" aria-selected="true">Undergraduate</button>
+          <button data-tab="pg">Postgraduate</button>
+          <button data-tab="diploma">Diploma</button>
+        </div>
+        <div id="tab-ug" class="grid cols-3">
+          <div class="card"><h4>B.Tech (CSE)</h4><p>Core Computer Science & Engineering.</p></div>
+          <div class="card"><h4>B.Tech (CSE - AI/ML)</h4><p>Artificial Intelligence & Machine Learning specialization.</p></div>
+          <div class="card"><h4>B.Tech (ECE)</h4><p>Electronics & Communication Engineering.</p></div>
+          <div class="card"><h4>B.Tech (Civil)</h4><p>Civil Engineering fundamentals & design.</p></div>
+          <div class="card"><h4>B.Tech (ME)</h4><p>Mechanical Engineering.</p></div>
+          <div class="card"><h4>BBA / BCA / B.Com (H)</h4><p>Management & Computer Applications.</p></div>
+          <div class="card"><h4>B.Pharm</h4><p>Bachelor of Pharmacy.</p></div>
+        </div>
+        <div id="tab-pg" class="grid cols-3" style="display:none">
+          <div class="card"><h4>MBA</h4><p>Master of Business Administration.</p></div>
+          <div class="card"><h4>MCA</h4><p>Master of Computer Applications.</p></div>
+          <div class="card"><h4>M.Tech</h4><p>Civil • CSE • (and other specializations).</p></div>
+        </div>
+        <div id="tab-diploma" class="grid cols-3" style="display:none">
+          <div class="card"><h4>D.Pharm</h4><p>Diploma in Pharmacy.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMISSIONS -->
+    <section id="admissions">
+      <div class="container grid cols-2">
+        <div class="card">
+          <h3>Admissions</h3>
+          <p>Admissions for B.Tech typically go through UPTAC/JEE Main, while MBA/MCA/M.Tech have respective eligibility criteria. For current schedules and detailed steps, use the links below.</p>
+          <div class="cta" style="margin-top:.8rem">
+            <a class="btn" href="https://www.srmcem.ac.in/admissions/how-to-apply" target="_blank" rel="noopener">How to Apply</a>
+            <a class="btn ghost" href="https://www.srmcem.ac.in/uptac-2025" target="_blank" rel="noopener">UPTAC 2025 Info</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>FAQs</h3>
+          <div class="accordion">
+            <details class="item">
+              <summary>Is SRMCEM affiliated to AKTU?</summary>
+              <div class="content">Yes. SRMCEM is affiliated to Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow.</div>
+            </details>
+            <details class="item">
+              <summary>Does the college offer MCA and MBA?</summary>
+              <div class="content">Yes. Postgraduate programs include MCA, MBA and M.Tech.</div>
+            </details>
+            <details class="item">
+              <summary>How can I contact the admissions office?</summary>
+              <div class="content">Phone: 757-000-3074 / 983-901-0407 • Email: admissions@srmcem.ac.in</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLACEMENTS -->
+    <section id="placements">
+      <div class="container grid cols-3">
+        <div class="card">
+          <h3>Training & Placements</h3>
+          <p>Dedicated Training & Placement Cell supports students with aptitude training, interview prep, internships and campus recruitment drives with reputed organizations.</p>
+          <a class="btn" href="https://www.srmcem.ac.in/placements/training-placement" target="_blank" rel="noopener">Explore Placements</a>
+        </div>
+        <div class="card">
+          <div class="stat"><div class="num">Top recruiters</div><small>Adobe, Bosch, TCS, Capgemini, Cognizant, HDFC Bank, Tech Mahindra (indicative)</small></div>
+        </div>
+        <div class="card">
+          <h3>Events & Conferences</h3>
+          <p>SRMCEM hosts technical events and conferences such as UPCON in Electrical, Electronics & Computer Engineering (varies by year).</p>
+          <a class="btn ghost" href="https://upcon.srmcem.ac.in/" target="_blank" rel="noopener">See Event Site</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAMPUS LIFE -->
+    <section id="campus">
+      <div class="container">
+        <h3>Campus Life</h3>
+        <div class="grid cols-3">
+          <div class="card"><h4>Facilities</h4><p>Computer Centre, Library, Seminar Halls, Hostels, Sports, Canteen, Medical, Transport and more.</p></div>
+          <div class="card"><h4>Departments</h4><p>Computer Applications, CSE, ECE, Civil, Mechanical, Management, Pharmacy and other allied departments.</p></div>
+          <div class="card"><h4>Clubs & Activities</h4><p>Technical societies, cultural fests, hackathons, workshops and seminars round the year.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="card">
+          <h3>Contact</h3>
+          <p><strong>Address:</strong> Tiwariganj, Faizabad Road, Lucknow (UP) – 226028</p>
+          <p><strong>Phone:</strong> 757‑000‑3074, 983‑901‑0407</p>
+          <p><strong>Email:</strong> <a href="mailto:admissions@srmcem.ac.in">admissions@srmcem.ac.in</a></p>
+          <div class="cta" style="margin-top:.6rem">
+            <a class="btn" href="https://srmcem.ac.in/enquiry-form" target="_blank" rel="noopener">Enquiry Form</a>
+            <a class="btn ghost" href="https://www.instagram.com/srmgpc_official/" target="_blank" rel="noopener">Follow Instagram</a>
+          </div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <iframe title="SRMCEM Map" width="100%" height="350" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=SRMCEM%20Tiwariganj%20Faizabad%20Road%20Lucknow%20226028&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>SRMCEM, Lucknow</strong>
+        <p>Shri Ramswaroop Memorial College of Engineering & Management<br/>Tiwariganj, Faizabad Road, Lucknow – 226028</p>
+        <p class="badge">This is a student-built, non-official mockup for learning/demo purposes.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="list" style="list-style:none;padding:0">
+          <li><a href="https://srmcem.ac.in/" target="_blank" rel="noopener">Official Website</a></li>
+          <li><a href="https://www.srmcem.ac.in/admissions/how-to-apply" target="_blank" rel="noopener">How to Apply</a></li>
+          <li><a href="https://www.srmcem.ac.in/uptac-2025" target="_blank" rel="noopener">UPTAC 2025</a></li>
+          <li><a href="https://www.srmcem.ac.in/placements/training-placement" target="_blank" rel="noopener">Placements</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programs</h4>
+        <ul class="list" style="list-style:none;padding:0">
+          <li>B.Tech (CSE, AI/ML, ECE, Civil, ME)</li>
+          <li>BBA • BCA • B.Com (H)</li>
+          <li>B.Pharm • D.Pharm</li>
+          <li>MBA • MCA • M.Tech</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="list" style="list-style:none;padding:0">
+          <li>📞 757‑000‑3074</li>
+          <li>📞 983‑901‑0407</li>
+          <li>✉️ admissions@srmcem.ac.in</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:1rem;color:var(--muted)">© <span id="yr"></span> SRMCEM (Demo)</div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <script>
+    // Tabs
+    const tabs = document.querySelectorAll('.tabs button');
+    const panels = {
+      ug: document.getElementById('tab-ug'),
+      pg: document.getElementById('tab-pg'),
+      diploma: document.getElementById('tab-diploma')
+    };
+    tabs.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        tabs.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        Object.values(panels).forEach(p=>p.style.display='none');
+        const key = btn.dataset.tab; panels[key].style.display='grid';
+      });
+    });
+
+    // Copy contact details on click
+    const showToast = (msg)=>{const t=document.getElementById('toast');t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',1400)}
+    document.querySelectorAll('#contact a[href^="mailto:"], #contact .card').forEach(el=>{
+      el.addEventListener('click', (e)=>{
+        if(e.target.tagName.toLowerCase()!== 'a'){
+          navigator.clipboard.writeText('SRMCEM, Tiwariganj, Faizabad Road, Lucknow 226028 | +91 7570003074 / +91 9839010407 | admissions@srmcem.ac.in');
+          showToast('Contact info copied');
+        }
+      });
+    });
+
+    // Year in footer
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
